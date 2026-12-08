@@ -1,0 +1,22 @@
+name: Build EgyOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run EgyOS build script
+        run: sudo bash build-egyos.sh
+
+      - name: Upload EgyOS ISO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EgyOS-1.0-ISO
+          path: dist/EgyOS-1.0.iso
